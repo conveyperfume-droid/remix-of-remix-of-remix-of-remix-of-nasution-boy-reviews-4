@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { invoicePageSize, waitForInvoiceImages } from "@/lib/invoice-export";
+import { inlineInvoiceImages, invoicePageSize, waitForInvoiceImages } from "@/lib/invoice-export";
 
 describe("Invoice export proportions", () => {
   it("sizes the PDF exactly to the desktop invoice frame without outer margins", () => {
@@ -35,5 +35,27 @@ describe("Invoice export proportions", () => {
     Object.defineProperty(image, "naturalHeight", { configurable: true, value: 0 });
 
     await expect(waitForInvoiceImages([image])).rejects.toThrow("Gambar invoice belum berhasil dimuat");
+  });
+
+  it("embeds invoice images as data URLs so the export cannot silently drop them", async () => {
+    const image = document.createElement("img");
+    Object.defineProperty(image, "decode", { configurable: true, value: vi.fn().mockResolvedValue(undefined) });
+    image.src = "https://example.com/logo.png";
+    const blob = new Blob(["fake"], { type: "image/png" });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, blob: async () => blob }));
+
+    await inlineInvoiceImages([image]);
+
+    expect(image.src).toMatch(/^data:image\/png;base64,/);
+    vi.unstubAllGlobals();
+  });
+
+  it("stops the download when an invoice image cannot be fetched", async () => {
+    const image = document.createElement("img");
+    image.src = "https://example.com/cover.jpg";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+
+    await expect(inlineInvoiceImages([image])).rejects.toThrow("Gambar invoice tidak dapat diambil");
+    vi.unstubAllGlobals();
   });
 });

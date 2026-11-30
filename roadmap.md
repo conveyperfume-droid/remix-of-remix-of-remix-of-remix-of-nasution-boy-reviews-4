@@ -8,7 +8,7 @@
 - [x] Visually inspect both PDFs against preview; correct font-loading errors and remove the copy control from exports.
 - [x] Regenerate and upload the stored invoice PDF using the same visitor download path.
 - [x] Ensure every invoice image is loaded before PNG capture and verify the downloaded file.
-- [ ] Ensure the invoice PNG includes both the Nasution Boy logo and Reel cover in the user's preview.
+- [x] Invoice PNG embeds the Nasution Boy logo and Reel cover as data URLs before capture; verified in the downloaded file, and the download now fails with a visible message instead of exporting without them.
 
 
 # Remix: Agri Sora

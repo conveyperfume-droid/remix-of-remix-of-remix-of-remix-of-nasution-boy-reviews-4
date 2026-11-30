@@ -13,6 +13,30 @@ export async function waitForInvoiceImages(images: HTMLImageElement[]) {
   }));
 }
 
+function blobToDataUrl(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Gambar invoice tidak valid"));
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+// Embed every invoice image as a data URL before capture so the export never
+// depends on the capture library re-fetching the asset URLs itself; if an
+// image cannot be fetched the download fails loudly instead of dropping it.
+export async function inlineInvoiceImages(images: HTMLImageElement[]) {
+  await Promise.all(images.map(async (image) => {
+    if (image.src.startsWith("data:")) return;
+    const response = await fetch(image.src);
+    if (!response.ok) throw new Error("Gambar invoice tidak dapat diambil");
+    const blob = await response.blob();
+    if (!blob.type.startsWith("image/")) throw new Error("Gambar invoice tidak valid");
+    image.src = await blobToDataUrl(blob);
+    await image.decode();
+  }));
+}
+
 let embeddedFonts: Promise<string> | undefined;
 
 function getEmbeddedFonts() {
@@ -44,7 +68,9 @@ function getEmbeddedFonts() {
 
 export async function downloadInvoice(element: HTMLElement, format: "pdf" | "png") {
   await document.fonts.ready;
-  await waitForInvoiceImages(Array.from(element.querySelectorAll("img")));
+  const images = Array.from(element.querySelectorAll("img"));
+  await waitForInvoiceImages(images);
+  await inlineInvoiceImages(images);
   const { toPng } = await import("html-to-image");
   const image = await toPng(element, {
     pixelRatio: 3,
