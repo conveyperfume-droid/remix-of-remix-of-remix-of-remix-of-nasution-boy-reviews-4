@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Download } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Check, Copy, Download, Printer, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import pdf from "@/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json";
-import preview from "@/assets/invoice-3second.png.asset.json";
+import logo from "@/assets/logo-nb.png.asset.json";
 
 export const Route = createFileRoute("/invoice-3second")({
   head: () => ({
@@ -20,28 +21,124 @@ export const Route = createFileRoute("/invoice-3second")({
   component: InvoicePage,
 });
 
+const ACCOUNT = "4461298197";
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-bronze">{children}</p>;
+}
+
 function InvoicePage() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    await navigator.clipboard.writeText(ACCOUNT);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
-    <div className="min-h-screen bg-ink text-ink-foreground">
-      <header className="sticky top-0 z-10 border-b border-ink-foreground/15 bg-ink">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
+    <div className="min-h-screen bg-ink text-ink-foreground print:bg-background">
+      <header className="sticky top-0 z-10 border-b border-ink-foreground/10 bg-ink/90 backdrop-blur-md print:hidden">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
           <Button asChild variant="ghost" size="sm">
             <Link to="/"><ArrowLeft /> Kembali</Link>
           </Button>
-          <Button asChild className="bg-bronze text-bronze-foreground hover:bg-bronze/90">
-            <a href={pdf.url} download="Invoice_Nasution_Boy_3Second.pdf"><Download /> Unduh PDF</a>
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="ghost" size="sm" onClick={() => window.print()} className="hidden sm:inline-flex">
+              <Printer /> Cetak
+            </Button>
+            <Button asChild size="sm" className="bg-bronze text-bronze-foreground hover:bg-bronze/90">
+              <a href={pdf.url} download="Invoice_Nasution_Boy_3Second.pdf"><Download /> Unduh PDF</a>
+            </Button>
+          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 pb-12">
-        <h1 className="py-6 font-logo text-3xl font-bold">Invoice Nasution Boy</h1>
-        <img
-          src={preview.url}
-          alt="Invoice Nasution Boy untuk Biensi Fesyenindo (3Second), total Rp500.000, pembayaran melalui BCA atas nama Syahrul Ramadhani."
-          width={1060}
-          height={1500}
-          className="h-auto w-full rounded-sm"
-        />
+
+      <main className="relative mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <div aria-hidden className="pointer-events-none absolute -top-10 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-bronze/25 blur-3xl print:hidden" />
+
+        <article className="relative overflow-hidden rounded-3xl bg-background text-foreground shadow-2xl">
+          {/* Top band */}
+          <div className="relative bg-ink px-6 pb-16 pt-8 text-ink-foreground sm:px-10">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-4">
+                <img src={logo.url} alt="Logo Nasution Boy" width={64} height={64} className="size-14 shrink-0 rounded-2xl ring-2 ring-bronze/60 sm:size-16" />
+                <div className="min-w-0">
+                  <p className="truncate font-logo text-2xl font-bold sm:text-3xl">Nasution Boy</p>
+                  <p className="text-sm text-ink-foreground/60">Kreator konten • Jawa Barat</p>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bronze/50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-bronze">
+                <Sparkles className="size-3" /> Kolaborasi
+              </span>
+            </div>
+            <h1 className="mt-8 font-display text-6xl italic leading-none sm:text-8xl">
+              Invoice<span className="text-bronze">.</span>
+            </h1>
+            <p className="mt-2 text-xs uppercase tracking-[0.3em] text-ink-foreground/50">Tagihan kerja sama</p>
+          </div>
+
+          {/* Floating total card */}
+          <div className="relative -mt-10 px-6 sm:px-10">
+            <div className="grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-lg sm:grid-cols-3">
+              <div><Label>Nomor</Label><p className="mt-1 font-mono text-sm">NB/20261130/01</p></div>
+              <div><Label>Tanggal</Label><p className="mt-1 text-sm">30 November 2026</p></div>
+              <div className="sm:text-right"><Label>Total tagihan</Label><p className="mt-1 font-logo text-2xl font-bold">Rp500.000</p></div>
+            </div>
+          </div>
+
+          <div className="space-y-10 px-6 py-10 sm:px-10">
+            <section>
+              <Label>Ditagihkan kepada</Label>
+              <p className="mt-2 font-display text-3xl">Biensi Fesyenindo <span className="text-muted-foreground">(3Second)</span></p>
+              <p className="mt-1 text-sm text-muted-foreground">Jl Cimincrang No 8, Kec Gedebage, Kota Bandung, Jawa Barat</p>
+            </section>
+
+            <section>
+              <div className="flex items-center justify-between border-b border-border pb-2">
+                <Label>Rincian layanan</Label><Label>Jumlah</Label>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-5">
+                <div className="min-w-0">
+                  <p className="font-semibold">Kerja sama konten 3Second</p>
+                  <p className="text-sm text-muted-foreground">Produksi & publikasi konten kolaborasi</p>
+                </div>
+                <p className="shrink-0 font-semibold">Rp500.000</p>
+              </div>
+              <div className="flex justify-between border-t border-dashed border-border pt-4 text-sm text-muted-foreground">
+                <span>Subtotal</span><span>Rp500.000</span>
+              </div>
+              <div className="mt-4 flex items-center justify-between rounded-2xl bg-ink px-5 py-4 text-ink-foreground">
+                <span className="text-xs font-bold uppercase tracking-[0.25em]">Total</span>
+                <span className="font-logo text-3xl font-bold text-bronze">Rp500.000</span>
+              </div>
+            </section>
+
+            {/* Ticket-style payment */}
+            <section className="relative rounded-2xl border-2 border-dashed border-bronze/50 bg-muted/40 p-6">
+              <span aria-hidden className="absolute -left-3 top-1/2 size-6 -translate-y-1/2 rounded-full bg-background" />
+              <span aria-hidden className="absolute -right-3 top-1/2 size-6 -translate-y-1/2 rounded-full bg-background" />
+              <Label>Pembayaran via transfer bank</Label>
+              <div className="mt-4 grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-end sm:gap-10">
+                <p className="font-logo text-5xl font-extrabold tracking-tight">BCA</p>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">Nomor rekening</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <p className="font-mono text-2xl font-bold tracking-wider sm:text-3xl">{ACCOUNT}</p>
+                    <Button size="sm" variant="outline" onClick={copy} className="print:hidden">
+                      {copied ? <><Check /> Tersalin</> : <><Copy /> Salin</>}
+                    </Button>
+                  </div>
+                  <p className="mt-2 text-sm">a.n. <span className="font-semibold">Syahrul Ramadhani</span></p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <footer className="flex flex-col gap-2 border-t border-border bg-muted/50 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+            <p className="font-display text-2xl italic">Terima kasih sudah bekerja sama!</p>
+            <p className="text-xs text-muted-foreground">IG @nasutionboy • TikTok @nasution.boy</p>
+          </footer>
+        </article>
       </main>
     </div>
   );
