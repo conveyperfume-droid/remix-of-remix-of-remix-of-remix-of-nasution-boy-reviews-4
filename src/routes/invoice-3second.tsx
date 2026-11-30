@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowLeft, Check, Copy, Download, Printer, Handshake, Instagram, Play } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, Check, Copy, Download, Printer, Handshake, Instagram, Play, ImageDown, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import pdf from "@/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json";
+import { downloadInvoice } from "@/lib/invoice-export";
 import logo from "@/assets/logo-nb.png.asset.json";
 import reelCover from "@/assets/reel-callum-cover.jpg.asset.json";
 
@@ -32,6 +32,22 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function InvoicePage() {
   const [copied, setCopied] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
+  const [exporting, setExporting] = useState<"pdf" | "png" | null>(null);
+  const [exportError, setExportError] = useState("");
+  const exportFile = async (format: "pdf" | "png") => {
+    const article = articleRef.current;
+    if (!article || exporting) return;
+    setExporting(format);
+    setExportError("");
+    try {
+      await downloadInvoice(article, format);
+    } catch {
+      setExportError("Unduhan belum berhasil. Coba lagi setelah gambar selesai dimuat.");
+    } finally {
+      setExporting(null);
+    }
+  };
   const copy = async () => {
     await navigator.clipboard.writeText(ACCOUNT);
     setCopied(true);
@@ -58,17 +74,19 @@ function InvoicePage() {
             <Button variant="ghost" size="sm" onClick={() => window.print()} className="hidden sm:inline-flex">
               <Printer /> Cetak
             </Button>
-            <Button asChild size="sm" className="bg-bronze text-bronze-foreground hover:bg-bronze/90">
-              <a href={pdf.url} download="Invoice_Nasution_Boy_3Second.pdf"><Download /> Unduh PDF</a>
+            <Button variant="outline" size="sm" disabled={exporting !== null} onClick={() => exportFile("png")}>
+              {exporting === "png" ? <LoaderCircle className="animate-spin" /> : <ImageDown />} PNG
+            </Button>
+            <Button size="sm" disabled={exporting !== null} onClick={() => exportFile("pdf")} className="bg-bronze text-bronze-foreground hover:bg-bronze/90">
+              {exporting === "pdf" ? <LoaderCircle className="animate-spin" /> : <Download />} Unduh PDF
             </Button>
           </div>
         </div>
       </header>
+      {exportError && <p role="alert" className="mx-auto max-w-3xl px-4 pt-4 text-sm">{exportError}</p>}
 
       <main className="relative mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <div aria-hidden className="pointer-events-none absolute -top-10 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-bronze/25 blur-3xl print:hidden" />
-
-        <article className="relative overflow-hidden rounded-3xl bg-background text-foreground shadow-2xl">
+        <article ref={articleRef} className="relative overflow-hidden rounded-3xl bg-background text-foreground">
           {/* Top band */}
           <div className="invoice-hero relative bg-ink px-6 pb-16 pt-8 text-ink-foreground sm:px-10">
             <div className="flex items-start justify-between gap-4">
@@ -91,7 +109,7 @@ function InvoicePage() {
 
           {/* Floating total card */}
           <div className="relative -mt-10 px-6 sm:px-10">
-            <div className="grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-lg sm:grid-cols-3">
+            <div className="grid gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-3">
               <div><Label>Nomor</Label><p className="mt-1 font-mono text-sm">NB/20261130/01</p></div>
               <div><Label>Tanggal</Label><p className="mt-1 text-sm">30 November 2026</p></div>
               <div className="sm:text-right"><Label>Total tagihan</Label><p className="mt-1 font-logo text-2xl font-bold">Rp500.000</p></div>
@@ -152,7 +170,7 @@ function InvoicePage() {
                   <p className="text-xs text-muted-foreground">Nomor rekening</p>
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="font-mono text-2xl font-bold tracking-wider sm:text-3xl">{ACCOUNT}</p>
-                    <Button size="sm" variant="outline" onClick={copy} className="print:hidden">
+                    <Button size="sm" variant="outline" onClick={copy} data-export-exclude="true" className="print:hidden shadow-none">
                       {copied ? <><Check /> Tersalin</> : <><Copy /> Salin</>}
                     </Button>
                   </div>

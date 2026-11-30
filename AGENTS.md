@@ -31,9 +31,10 @@ use the editor.
 
 ## Project rules
 
-- The invoice PDF at `src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json` is a
-  print of the live `/invoice-3second` route, not a hand-made file. After any
+- Invoice downloads capture only the displayed article with html-to-image; PDF uses the frame's aspect ratio without margins and PNG preserves full resolution, preventing print-style drift and outside-page capture.
+- The stored invoice PDF at `src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json` is a
+  screen capture of the live `/invoice-3second` route, not a hand-made file. After any
   change to `src/routes/invoice-3second.tsx`, run
   `python3 scripts/make-invoice-pdf.py --upload` so the download keeps matching
-  the preview; the script keeps the invoice on one A4 page.
+  the preview; the script keeps the invoice on one page sized exactly to its frame.
 

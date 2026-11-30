@@ -1,19 +1,10 @@
-# Migration roadmap
+# Nasution Boy corrections
 
-- [x] Inspect the GitHub source and record capabilities in the migration ledger.
-- [ ] Migrate the Nasution Boy homepage, document pages, design system, and media.
-- [ ] Verify the three routes, downloads, metadata, responsive layout, and tests.
-- [ ] Hand off publishing and domain cutover as a user decision.
-
-# Remix: GGS Beauty Hairstudio
-
-- [ ] Confirm site goal and booking channel with the user.
-- [x] Replace homepage content, design, and metadata with GGS Beauty Hairstudio.
-- [ ] Replace placeholder phone number, address, opening hours, and prices with real ones.
-- [ ] Remove or repurpose the storyline and invoice pages.
-- [ ] Add studio photos once the owner supplies them.
-- [ ] Verify the rebuilt pages and publish when the user agrees.
-- [x] Invoice: ganti ikon bintang, PDF sesuai tampilan
-- [x] Invoice: tampilkan cover Reel Instagram + link
-- [x] Invoice: PDF satu halaman A4 yang sama dengan tampilan, plus skrip pembuatnya
+- [x] Restore the Nasution Boy homepage and shared metadata; GGS remix work is superseded by the user's correction.
+- [x] Download PDF and PNG from the actual invoice displayed on the current screen.
+- [x] Remove outer black shadows and the summary shadow from preview and downloads.
+- [x] Crop exactly to the invoice frame, excluding the surrounding page, toolbar and copy control.
+- [x] Verify actual PDF and PNG downloads on mobile and desktop without console errors.
+- [x] Visually inspect both PDFs against preview; correct font-loading errors and remove the copy control from exports.
+- [x] Regenerate and upload the stored invoice PDF using the same visitor download path.
 

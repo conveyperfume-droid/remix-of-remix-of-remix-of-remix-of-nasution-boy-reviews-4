@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate the 3Second invoice PDF so it matches the on-screen page.
+"""Regenerate the 3Second invoice PDF from the on-screen article.
 
-The PDF is a print of the live route, so any change to
+The PDF embeds a screenshot of the live route, so any change to
 src/routes/invoice-3second.tsx must be followed by re-running this script
 and re-uploading the result, otherwise the download drifts from the preview.
 
@@ -25,30 +25,27 @@ import asyncio
 from playwright.async_api import async_playwright
 
 ROUTE = "http://localhost:8080/invoice-3second"
-OUT_DIR = Path(tempfile.gettempdir()) / "invoice-pdf"
+OUT_DIR = Path(tempfile.gettempdir()) / "browser" / "invoice-pdf"
 PDF_NAME = "Invoice_Nasution_Boy_3Second.pdf"
 POINTER = Path("src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json")
-SCALE = 0.72  # keeps the whole invoice on a single A4 sheet
 
 
 def build_pdf(target: Path) -> None:
     async def run() -> None:
         async with async_playwright() as playwright:
             browser = await playwright.chromium.launch(headless=True)
-            context = await browser.new_context(viewport={"width": 794, "height": 1123})
+            context = await browser.new_context(viewport={"width": 794, "height": 1123}, device_scale_factor=3)
             page = await context.new_page()
             await page.goto(ROUTE, wait_until="networkidle")
             await page.wait_for_function(
                 "document.fonts && document.fonts.status === 'loaded'", timeout=20000
             )
-            await page.wait_for_timeout(1200)
-            await page.pdf(
-                path=str(target),
-                format="A4",
-                print_background=True,
-                margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
-                scale=SCALE,
-            )
+            article = page.locator("article")
+            await article.evaluate("async el => { await document.fonts.ready; await Promise.all([...el.querySelectorAll('img')].map(img => img.decode())); }")
+            # Exercise the exact visitor download path, not print styles or a separate composition.
+            async with page.expect_download(timeout=120000) as event:
+                await page.get_by_role("button", name="Unduh PDF", exact=True).click()
+            await (await event.value).save_as(str(target))
             await browser.close()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -58,7 +55,7 @@ def build_pdf(target: Path) -> None:
     pages = next((line for line in info.splitlines() if line.startswith("Pages")), "Pages: ?")
     print(f"wrote {target} ({target.stat().st_size} bytes, {pages.strip()})")
     if "Pages:           1" not in info:
-        print("warning: the invoice no longer fits on one A4 page", file=sys.stderr)
+        raise SystemExit("The invoice must fit on exactly one page")
 
 
 def upload(target: Path) -> None:
