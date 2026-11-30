@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "30c64ee9-640c-4782-93e1-c91882eff49e",
-  "project_id": "6b755268-4a1c-481c-b250-1eb329f0d8a8",
-  "url": "/__l5e/assets-v1/30c64ee9-640c-4782-93e1-c91882eff49e/Invoice_Nasution_Boy_3Second.pdf",
-  "r2_key": "a/v1/6b755268-4a1c-481c-b250-1eb329f0d8a8/30c64ee9-640c-4782-93e1-c91882eff49e/Invoice_Nasution_Boy_3Second.pdf",
-  "original_filename": "Invoice_Nasution_Boy_3Second.pdf",
-  "size": 696994,
   "content_type": "application/pdf",
-  "created_at": "2026-11-30T13:22:31Z"
+  "created_at": "2026-11-30T13:22:31Z",
+  "original_filename": "Invoice_Nasution_Boy_3Second.pdf",
+  "project_id": "342ba26b-c0ef-4003-98da-cfc166c1f954",
+  "r2_key": "a/v1/342ba26b-c0ef-4003-98da-cfc166c1f954/30c64ee9-640c-4782-93e1-c91882eff49e/Invoice_Nasution_Boy_3Second.pdf",
+  "size": 696994,
+  "url": "/__l5e/assets-v1/30c64ee9-640c-4782-93e1-c91882eff49e/Invoice_Nasution_Boy_3Second.pdf",
+  "version": 1
 }
