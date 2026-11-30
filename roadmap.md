@@ -8,3 +8,9 @@
 - [x] Visually inspect both PDFs against preview; correct font-loading errors and remove the copy control from exports.
 - [x] Regenerate and upload the stored invoice PDF using the same visitor download path.
 
+
+# Remix: Agri Sora
+
+- [ ] Homepage becomes Agri Sora once the user says what the business is and what the site should do.
+- [ ] Old Nasution Boy pages: keep for now until the user picks keep / delete / invoice-only.
+- [x] Post-remix check: invoice page renders, PDF and PNG downloads work, no console errors.
