@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check, Copy, Download, Printer, Handshake } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, Printer, Handshake, Instagram, Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import pdf from "@/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json";
 import logo from "@/assets/logo-nb.png.asset.json";
+import reelCover from "@/assets/reel-callum-cover.jpg.asset.json";
+
+const REEL_URL = "https://www.instagram.com/reel/DgU1MpTvmaH/";
 
 export const Route = createFileRoute("/invoice-3second")({
   head: () => ({
@@ -111,6 +114,22 @@ function InvoicePage() {
                 <span className="text-xs font-bold uppercase tracking-[0.25em]">Total</span>
                 <span className="font-logo text-3xl font-bold text-bronze">Rp500.000</span>
               </div>
+            </section>
+
+            <section>
+              <Label>Bukti tayang konten</Label>
+              <a href={REEL_URL} target="_blank" rel="noreferrer" className="group mt-4 grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 rounded-2xl border border-border bg-card p-3 transition hover:border-bronze sm:grid-cols-[9rem_minmax(0,1fr)]">
+                <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
+                  <img src={reelCover.url} alt="Cover Reel Instagram Sandal Callum 3Second oleh Nasution Boy" width={360} height={640} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
+                  <span className="absolute inset-0 grid place-items-center"><span className="grid size-10 place-items-center rounded-full bg-ink/70 text-ink-foreground"><Play className="size-4 fill-current" /></span></span>
+                </div>
+                <div className="min-w-0">
+                  <p className="inline-flex items-center gap-1 text-xs font-semibold text-bronze"><Instagram className="size-3.5" /> Reel • 29 November 2026</p>
+                  <p className="mt-1 font-display text-2xl leading-tight">Sandal Callum dari 3Second</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">Callum Slip On Sandal — fits every foot. @its3second @weare3second</p>
+                  <p className="mt-3 text-sm font-semibold underline-offset-4 group-hover:underline">Tonton di Instagram →</p>
+                </div>
+              </a>
             </section>
 
             {/* Ticket-style payment */}
