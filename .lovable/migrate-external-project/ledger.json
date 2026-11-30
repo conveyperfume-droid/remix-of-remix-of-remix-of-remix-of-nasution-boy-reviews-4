@@ -1,0 +1,103 @@
+{
+  "source": "https://github.com/nempocreative/nasution-boy-reviews-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub repository",
+      "outcome": "Migrate the Nasution Boy homepage, /storyline-callum, and /invoice-3second into the existing TanStack Start project.",
+      "status": "pending",
+      "next_action": "Copy the source experience and verify all three routes."
+    },
+    {
+      "capability": "schema",
+      "source": "No database schema or data-store configuration detected.",
+      "outcome": "No schema migration required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "records",
+      "source": "No database or record export detected.",
+      "outcome": "The site content is static code; no record export is required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No authentication or user identity system detected.",
+      "outcome": "No accounts or user identities to migrate.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "authorization",
+      "source": "No role-based or signed-in access rules detected; source pages are public, with the invoice route marked noindex.",
+      "outcome": "Preserve the source's public access and noindex behavior.",
+      "status": "pending",
+      "next_action": "Verify both document routes and their noindex metadata."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Nine Lovable asset pointers in the repository reference the source project; the hero image is bundled locally.",
+      "outcome": "Move the actual image and document bytes into this project's asset storage and generate fresh pointers.",
+      "status": "pending",
+      "next_action": "Retrieve the source bytes and upload them through lovable-assets."
+    },
+    {
+      "capability": "external_providers",
+      "source": "Instagram and TikTok links; Google Fonts stylesheet.",
+      "outcome": "Preserve social destinations and font loading; no provider credentials are required.",
+      "status": "pending",
+      "next_action": "Verify links and fonts in the migrated preview."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "No application API endpoints detected.",
+      "outcome": "No public endpoint migration required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth or other callbacks detected.",
+      "outcome": "No callback migration required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhooks detected.",
+      "outcome": "No webhook migration required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled jobs detected.",
+      "outcome": "No schedule migration required.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "No application secret variables detected.",
+      "outcome": "No secrets need to be reconfigured.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "cutover",
+      "source": "GitHub repository and source Lovable asset project; no custom domain or published destination was supplied.",
+      "outcome": "Keep the source untouched; the user can publish this migrated project and point a domain after review.",
+      "status": "pending",
+      "next_action": "User review and publishing decision."
+    },
+    {
+      "capability": "verification",
+      "source": "Migrated application preview.",
+      "outcome": "Verify route rendering, assets, document downloads, responsive behavior, and metadata.",
+      "status": "pending",
+      "next_action": "Run build, tests, and browser checks after implementation."
+    }
+  ]
+}

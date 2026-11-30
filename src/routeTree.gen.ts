@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Invoice3secondRouteImport } from './routes/invoice-3second'
+import { Route as StorylineCallumRouteImport } from './routes/storyline-callum'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Invoice3secondRoute = Invoice3secondRouteImport.update({
+  id: '/invoice-3second',
+  path: '/invoice-3second',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StorylineCallumRoute = StorylineCallumRouteImport.update({
+  id: '/storyline-callum',
+  path: '/storyline-callum',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/invoice-3second' | '/storyline-callum'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/invoice-3second' | '/storyline-callum'
+  id: '__root__' | '/' | '/invoice-3second' | '/storyline-callum'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Invoice3secondRoute: typeof Invoice3secondRoute
+  StorylineCallumRoute: typeof StorylineCallumRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invoice-3second': {
+      id: '/invoice-3second'
+      path: '/invoice-3second'
+      fullPath: '/invoice-3second'
+      preLoaderRoute: typeof Invoice3secondRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/storyline-callum': {
+      id: '/storyline-callum'
+      path: '/storyline-callum'
+      fullPath: '/storyline-callum'
+      preLoaderRoute: typeof StorylineCallumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Invoice3secondRoute: Invoice3secondRoute,
+  StorylineCallumRoute: StorylineCallumRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
