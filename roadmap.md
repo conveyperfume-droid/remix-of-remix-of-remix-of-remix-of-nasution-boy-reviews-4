@@ -1,5 +1,10 @@
 # Nasution Boy corrections
 
+- [x] Keep the complete logo inside its square border in preview and PDF/PNG downloads; mobile/desktop downloads verified and stored PDF refreshed.
+  - Rule: the logo and all four sides of its frame must remain visible in the invoice and its downloads.
+  - Checked invoice preview, PDF/PNG shared export, print layout, and stored-PDF generator; each now preserves the inset border.
+  - Read homepage logo (object-contain, no clipped frame) and storyline downloads (unchanged pre-rendered documents, no shared invoice logo frame); neither needs this correction. No database or background invoice flow exists.
+
 - [x] Ensure PDF embeds the decoded logo and Reel cover directly in the final image; mobile and desktop PDF/PNG downloads verified with both images visible and identical raster content.
 
 - [x] Restore the Nasution Boy homepage and shared metadata; GGS remix work is superseded by the user's correction.

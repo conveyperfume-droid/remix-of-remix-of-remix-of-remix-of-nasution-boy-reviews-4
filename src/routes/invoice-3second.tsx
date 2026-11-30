@@ -91,7 +91,9 @@ function InvoicePage() {
           <div className="invoice-hero relative bg-ink px-6 pb-16 pt-8 text-ink-foreground sm:px-10">
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 items-center gap-4">
-                <img src={logo.url} alt="Logo Nasution Boy" width={64} height={64} className="size-14 shrink-0 rounded-2xl ring-2 ring-bronze/60 sm:size-16" />
+                <div className="size-14 shrink-0 rounded-2xl border-2 border-bronze/60 p-1 sm:size-16">
+                  <img src={logo.url} alt="Logo Nasution Boy" width={64} height={64} className="h-full w-full object-contain" />
+                </div>
                 <div className="min-w-0">
                   <p className="truncate font-logo text-2xl font-bold sm:text-3xl">Nasution Boy</p>
                   <p className="text-sm text-ink-foreground/60">Kreator konten • Jawa Barat</p>
