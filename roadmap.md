@@ -7,6 +7,7 @@
 - [x] Verify actual PDF and PNG downloads on mobile and desktop without console errors.
 - [x] Visually inspect both PDFs against preview; correct font-loading errors and remove the copy control from exports.
 - [x] Regenerate and upload the stored invoice PDF using the same visitor download path.
+- [x] Ensure every invoice image is loaded before PNG capture and verify the downloaded file.
 
 
 # Remix: Agri Sora

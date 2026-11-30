@@ -3,6 +3,16 @@ export function invoicePageSize(width: number, height: number) {
   return { width: 210, height: 210 * height / width };
 }
 
+export async function waitForInvoiceImages(images: HTMLImageElement[]) {
+  await Promise.all(images.map(async (image) => {
+    image.loading = "eager";
+    await image.decode();
+    if (image.naturalWidth === 0 || image.naturalHeight === 0) {
+      throw new Error("Gambar invoice belum berhasil dimuat");
+    }
+  }));
+}
+
 let embeddedFonts: Promise<string> | undefined;
 
 function getEmbeddedFonts() {
@@ -34,7 +44,7 @@ function getEmbeddedFonts() {
 
 export async function downloadInvoice(element: HTMLElement, format: "pdf" | "png") {
   await document.fonts.ready;
-  await Promise.all(Array.from(element.querySelectorAll("img")).map((image) => image.decode()));
+  await waitForInvoiceImages(Array.from(element.querySelectorAll("img")));
   const { toPng } = await import("html-to-image");
   const image = await toPng(element, {
     pixelRatio: 3,
