@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 
 - Invoice downloads capture only the displayed article with html-to-image; PDF uses the frame's aspect ratio without margins and PNG preserves full resolution, preventing print-style drift and outside-page capture.
+- Composite decoded invoice images directly onto the export canvas and restore marked photo overlays afterward; this keeps PDF and PNG photos independent of foreignObject image support.
 - The stored invoice PDF at `src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json` is a
   screen capture of the live `/invoice-3second` route, not a hand-made file. After any
   change to `src/routes/invoice-3second.tsx`, run

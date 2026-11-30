@@ -1,7 +1,29 @@
 import { describe, expect, it, vi } from "vitest";
-import { inlineInvoiceImages, invoicePageSize, waitForInvoiceImages } from "@/lib/invoice-export";
+import { drawInvoiceImages, inlineInvoiceImages, invoicePageSize, waitForInvoiceImages } from "@/lib/invoice-export";
 
 describe("Invoice export proportions", () => {
+  it("draws both decoded logo and Reel cover directly onto the export canvas", () => {
+    const article = document.createElement("article");
+    const logo = document.createElement("img");
+    const cover = document.createElement("img");
+    article.append(logo, cover);
+    Object.defineProperty(article, "offsetWidth", { value: 459 });
+    Object.defineProperty(article, "offsetHeight", { value: 1540 });
+    vi.spyOn(article, "getBoundingClientRect").mockReturnValue({ left: 16, top: 100 } as DOMRect);
+    vi.spyOn(logo, "getBoundingClientRect").mockReturnValue({ left: 40, top: 132, width: 56, height: 56 } as DOMRect);
+    vi.spyOn(cover, "getBoundingClientRect").mockReturnValue({ left: 53, top: 1000, width: 112, height: 199 } as DOMRect);
+    const context = { save: vi.fn(), restore: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), roundRect: vi.fn(), clip: vi.fn(), drawImage: vi.fn() };
+    const canvas = document.createElement("canvas");
+    canvas.width = 1377;
+    canvas.height = 4620;
+    vi.spyOn(canvas, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D);
+
+    drawInvoiceImages(canvas, article);
+
+    expect(context.scale).toHaveBeenCalledWith(3, 3);
+    expect(context.drawImage).toHaveBeenNthCalledWith(1, logo, 24, 32, 56, 56);
+    expect(context.drawImage).toHaveBeenNthCalledWith(2, cover, 37, 900, 112, 199);
+  });
   it("sizes the PDF exactly to the desktop invoice frame without outer margins", () => {
     const bounds = invoicePageSize(736, 1390);
     expect(bounds.width).toBe(210);

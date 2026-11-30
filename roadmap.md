@@ -1,5 +1,7 @@
 # Nasution Boy corrections
 
+- [x] Ensure PDF embeds the decoded logo and Reel cover directly in the final image; mobile and desktop PDF/PNG downloads verified with both images visible and identical raster content.
+
 - [x] Restore the Nasution Boy homepage and shared metadata; GGS remix work is superseded by the user's correction.
 - [x] Download PDF and PNG from the actual invoice displayed on the current screen.
 - [x] Remove outer black shadows and the summary shadow from preview and downloads.

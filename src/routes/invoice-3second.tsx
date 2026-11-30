@@ -148,7 +148,7 @@ function InvoicePage() {
               <a href={REEL_URL} target="_blank" rel="noreferrer" className="group mt-4 grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 rounded-2xl border border-border bg-card p-3 transition hover:border-bronze sm:grid-cols-[9rem_minmax(0,1fr)]">
                 <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
                   <img src={reelCover.url} alt="Cover Reel Instagram Sandal Callum 3Second oleh Nasution Boy" width={360} height={640} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
-                  <span className="absolute inset-0 grid place-items-center"><span className="grid size-10 place-items-center rounded-full bg-ink/70 text-ink-foreground"><Play className="size-4 fill-current" /></span></span>
+                  <span data-invoice-image-overlay className="absolute inset-0 grid place-items-center"><span className="grid size-10 place-items-center rounded-full bg-ink/70 text-ink-foreground"><Play className="size-4 fill-current" /></span></span>
                 </div>
                 <div className="min-w-0">
                   <p className="inline-flex items-center gap-1 text-xs font-semibold text-bronze"><Instagram className="size-3.5" /> Reel • 29 November 2026</p>

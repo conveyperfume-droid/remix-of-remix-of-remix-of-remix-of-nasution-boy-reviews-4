@@ -39,6 +39,44 @@ export async function inlineInvoiceImages(images: HTMLImageElement[]) {
 
 let embeddedFonts: Promise<string> | undefined;
 
+// Draw decoded photos directly into the final canvas. This avoids relying on
+// foreignObject image rendering, which can omit embedded images in some browsers.
+export function drawInvoiceImages(canvas: HTMLCanvasElement, element: HTMLElement) {
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Gambar invoice tidak dapat dibuat");
+  const frame = element.getBoundingClientRect();
+  const scaleX = canvas.width / element.offsetWidth;
+  const scaleY = canvas.height / element.offsetHeight;
+  context.save();
+  context.scale(scaleX, scaleY);
+  for (const image of element.querySelectorAll("img")) {
+    const bounds = image.getBoundingClientRect();
+    const x = bounds.left - frame.left;
+    const y = bounds.top - frame.top;
+    context.save();
+    // Preserve the rounded photo frame as well as the image's own corners.
+    for (let node: HTMLElement | null = image; node && node !== element; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (node !== image && style.overflow !== "hidden") continue;
+      const rect = node.getBoundingClientRect();
+      context.beginPath();
+      context.roundRect(rect.left - frame.left, rect.top - frame.top, rect.width, rect.height, parseFloat(style.borderTopLeftRadius) || 0);
+      context.clip();
+    }
+    const style = getComputedStyle(image);
+    if (style.objectFit === "cover" || style.objectFit === "contain") {
+      const scale = (style.objectFit === "cover" ? Math.max : Math.min)(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      context.drawImage(image, x + (bounds.width - width) / 2, y + (bounds.height - height) / 2, width, height);
+    } else {
+      context.drawImage(image, x, y, bounds.width, bounds.height);
+    }
+    context.restore();
+  }
+  context.restore();
+}
+
 function getEmbeddedFonts() {
   embeddedFonts ??= (async () => {
     const fontLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))
@@ -71,16 +109,30 @@ export async function downloadInvoice(element: HTMLElement, format: "pdf" | "png
   const images = Array.from(element.querySelectorAll("img"));
   await waitForInvoiceImages(images);
   await inlineInvoiceImages(images);
-  const { toPng } = await import("html-to-image");
-  const image = await toPng(element, {
+  const { toCanvas } = await import("html-to-image");
+  const fontEmbedCSS = await getEmbeddedFonts();
+  const canvas = await toCanvas(element, {
     pixelRatio: 3,
-    fontEmbedCSS: await getEmbeddedFonts(),
+    fontEmbedCSS,
     filter: (node) => !(node instanceof HTMLElement && node.dataset['exportExclude'] === "true"),
     backgroundColor: getComputedStyle(element).backgroundColor,
     // Export the actual screen layout, not the different print stylesheet.
     width: element.offsetWidth,
     height: element.offsetHeight,
   });
+  drawInvoiceImages(canvas, element);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Gambar invoice tidak dapat dibuat");
+  const frame = element.getBoundingClientRect();
+  // Restore controls drawn over photos (such as the Reel play symbol).
+  for (const overlay of element.querySelectorAll<HTMLElement>("[data-invoice-image-overlay]")) {
+    const bounds = overlay.getBoundingClientRect();
+    const layer = await toCanvas(overlay, { pixelRatio: 3, fontEmbedCSS });
+    const scaleX = canvas.width / element.offsetWidth;
+    const scaleY = canvas.height / element.offsetHeight;
+    context.drawImage(layer, (bounds.left - frame.left) * scaleX, (bounds.top - frame.top) * scaleY, bounds.width * scaleX, bounds.height * scaleY);
+  }
+  const image = canvas.toDataURL("image/png");
   if (format === "pdf") {
     const { jsPDF } = await import("jspdf");
     const bounds = invoicePageSize(element.offsetWidth, element.offsetHeight);
