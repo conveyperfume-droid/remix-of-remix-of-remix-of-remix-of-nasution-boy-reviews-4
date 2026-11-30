@@ -40,6 +40,15 @@ function InvoicePage() {
 
   return (
     <div className="min-h-screen bg-ink text-ink-foreground print:bg-background">
+      <style>{`
+        @media print {
+          .invoice-section { break-inside: avoid; page-break-inside: avoid; }
+          .invoice-hero { padding-top: 1.5rem !important; padding-bottom: 3rem !important; }
+          .invoice-title { font-size: 3.5rem !important; }
+          .invoice-body { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+          .invoice-body > * + * { margin-top: 1.5rem !important; }
+        }
+      `}</style>
       <header className="sticky top-0 z-10 border-b border-ink-foreground/10 bg-ink/90 backdrop-blur-md print:hidden">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
           <Button asChild variant="ghost" size="sm">
@@ -61,7 +70,7 @@ function InvoicePage() {
 
         <article className="relative overflow-hidden rounded-3xl bg-background text-foreground shadow-2xl">
           {/* Top band */}
-          <div className="relative bg-ink px-6 pb-16 pt-8 text-ink-foreground sm:px-10">
+          <div className="invoice-hero relative bg-ink px-6 pb-16 pt-8 text-ink-foreground sm:px-10">
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 items-center gap-4">
                 <img src={logo.url} alt="Logo Nasution Boy" width={64} height={64} className="size-14 shrink-0 rounded-2xl ring-2 ring-bronze/60 sm:size-16" />
@@ -74,7 +83,7 @@ function InvoicePage() {
                 <Handshake className="size-3" /> Kolaborasi
               </span>
             </div>
-            <h1 className="mt-8 font-display text-6xl italic leading-none sm:text-8xl">
+            <h1 className="invoice-title mt-8 font-display text-6xl italic leading-none sm:text-8xl">
               Invoice<span className="text-bronze">.</span>
             </h1>
             <p className="mt-2 text-xs uppercase tracking-[0.3em] text-ink-foreground/50">Tagihan kerja sama</p>
@@ -89,14 +98,14 @@ function InvoicePage() {
             </div>
           </div>
 
-          <div className="space-y-10 px-6 py-10 sm:px-10">
-            <section>
+          <div className="invoice-body space-y-10 px-6 py-10 sm:px-10">
+            <section className="invoice-section">
               <Label>Ditagihkan kepada</Label>
               <p className="mt-2 font-display text-3xl">Biensi Fesyenindo <span className="text-muted-foreground">(3Second)</span></p>
               <p className="mt-1 text-sm text-muted-foreground">Jl Cimincrang No 8, Kec Gedebage, Kota Bandung, Jawa Barat</p>
             </section>
 
-            <section>
+            <section className="invoice-section">
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <Label>Rincian layanan</Label><Label>Jumlah</Label>
               </div>
@@ -116,7 +125,7 @@ function InvoicePage() {
               </div>
             </section>
 
-            <section>
+            <section className="invoice-section">
               <Label>Bukti tayang konten</Label>
               <a href={REEL_URL} target="_blank" rel="noreferrer" className="group mt-4 grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 rounded-2xl border border-border bg-card p-3 transition hover:border-bronze sm:grid-cols-[9rem_minmax(0,1fr)]">
                 <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
@@ -133,7 +142,7 @@ function InvoicePage() {
             </section>
 
             {/* Ticket-style payment */}
-            <section className="relative rounded-2xl border-2 border-dashed border-bronze/50 bg-muted/40 p-6">
+            <section className="invoice-section relative rounded-2xl border-2 border-dashed border-bronze/50 bg-muted/40 p-6">
               <span aria-hidden className="absolute -left-3 top-1/2 size-6 -translate-y-1/2 rounded-full bg-background" />
               <span aria-hidden className="absolute -right-3 top-1/2 size-6 -translate-y-1/2 rounded-full bg-background" />
               <Label>Pembayaran via transfer bank</Label>

@@ -14,4 +14,6 @@
 - [ ] Add studio photos once the owner supplies them.
 - [ ] Verify the rebuilt pages and publish when the user agrees.
 - [x] Invoice: ganti ikon bintang, PDF sesuai tampilan
-- [ ] Invoice: tampilkan cover Reel Instagram + link
+- [x] Invoice: tampilkan cover Reel Instagram + link
+- [x] Invoice: PDF satu halaman A4 yang sama dengan tampilan, plus skrip pembuatnya
+

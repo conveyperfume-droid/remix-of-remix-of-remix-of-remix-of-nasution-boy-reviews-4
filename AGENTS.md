@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The invoice PDF at `src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json` is a
+  print of the live `/invoice-3second` route, not a hand-made file. After any
+  change to `src/routes/invoice-3second.tsx`, run
+  `python3 scripts/make-invoice-pdf.py --upload` so the download keeps matching
+  the preview; the script keeps the invoice on one A4 page.
+
