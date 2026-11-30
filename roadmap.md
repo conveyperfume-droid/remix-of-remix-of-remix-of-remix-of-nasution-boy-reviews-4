@@ -13,3 +13,4 @@
 - [ ] Remove or repurpose the storyline and invoice pages.
 - [ ] Add studio photos once the owner supplies them.
 - [ ] Verify the rebuilt pages and publish when the user agrees.
+- [x] Invoice: ganti ikon bintang, PDF sesuai tampilan

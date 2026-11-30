@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check, Copy, Download, Printer, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, Printer, Handshake } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import pdf from "@/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json";
@@ -68,7 +68,7 @@ function InvoicePage() {
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bronze/50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-bronze">
-                <Sparkles className="size-3" /> Kolaborasi
+                <Handshake className="size-3" /> Kolaborasi
               </span>
             </div>
             <h1 className="mt-8 font-display text-6xl italic leading-none sm:text-8xl">
