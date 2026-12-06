@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check, MapPin, Play, Send } from "lucide-react";
 
-import hero from "@/assets/hero-tea-hills.webp.asset.json";
+import hero from "@/assets/illustration-creator.webp.asset.json";
 import logoNb from "@/assets/logo-nb.png.asset.json";
 import reel from "@/assets/reel-callum-cover.jpg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -30,9 +30,9 @@ function Index() {
   return (
     <div className="creator-site bg-background text-foreground">
       <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero.url} alt="Perkebunan teh di pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
+        <img src={hero.url} alt="Ilustrasi kreator muda membawa kamera di kebun teh Jawa Barat" className="creator-hero-image absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="creator-hero-overlay absolute inset-0 -z-10" />
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-8">
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 bg-ink/50 px-6 py-5 lg:px-8">
           <a href="#" aria-label="Nasution Boy — halaman utama" className="flex items-center gap-3">
             <img src={logoNb.url} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain min-[400px]:h-12 min-[400px]:w-12" />
             <span className="font-logo text-base font-bold min-[400px]:text-xl">Nasution Boy<span className="block font-sans text-[9px] font-medium uppercase opacity-75 min-[400px]:text-[10px]">Content creator · Jawa Barat</span></span>
@@ -45,7 +45,7 @@ function Index() {
             </Button>
           </nav>
         </header>
-        <div className="mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8">
+        <div className="creator-hero-content mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8">
           <p className="mb-6 flex items-center gap-2 text-xs font-medium uppercase"><MapPin className="h-4 w-4" /> Cerita dari Jawa Barat</p>
           <h1 className="font-logo text-5xl font-bold leading-none min-[400px]:text-6xl sm:text-8xl">Nasution Boy<span className="text-bronze">.</span></h1>
           <p className="mt-6 max-w-lg font-display text-3xl leading-tight sm:text-4xl">Jalan, cobain, terus ceritain<br className="hidden sm:block" /> apa adanya.</p>
@@ -59,7 +59,7 @@ function Index() {
             </Button>
           </div>
         </div>
-        <div className="border-t border-ink-foreground/20">
+        <div className="border-t border-ink-foreground/20 bg-ink/75">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-8">
             <p className="text-xs opacity-75">Kuliner. Wisata. Penginapan. Produk lokal.</p>
             <div className="flex gap-5">
@@ -79,8 +79,8 @@ function Index() {
           <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
             {categories.map((category, index) => (
               <article key={category.title} className="group min-w-0">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
-                  <img src={category.image} alt={category.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                <div className="relative aspect-square overflow-hidden rounded-sm bg-muted">
+                  <img src={category.image} alt={`Ilustrasi ${category.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
                   <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-background text-xs font-semibold text-foreground">0{index + 1}</span>
                 </div>
                 <h3 className="mt-4 text-2xl leading-tight">{category.title}</h3>

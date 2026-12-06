@@ -33,6 +33,8 @@ use the editor.
 
 - Scope homepage palette overrides to `.creator-site` so visual refreshes do not change invoice previews or document exports.
 
+- Keep decorative homepage illustrations separate from documentary Reel and invoice media so visual restyling does not alter evidence or exports.
+
 - Invoice downloads capture only the displayed article with html-to-image; PDF uses the frame's aspect ratio without margins and PNG preserves full resolution, preventing print-style drift and outside-page capture.
 - Composite decoded invoice images directly onto the export canvas and restore marked photo overlays afterward; this keeps PDF and PNG photos independent of foreignObject image support.
 - The stored invoice PDF at `src/assets/Invoice_Nasution_Boy_3Second.pdf.asset.json` is a

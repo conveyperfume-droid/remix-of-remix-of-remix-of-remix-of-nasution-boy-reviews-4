@@ -1,7 +1,7 @@
-import kuliner from "@/assets/review-kuliner.webp.asset.json";
-import penginapan from "@/assets/review-penginapan.webp.asset.json";
-import umkm from "@/assets/review-umkm.webp.asset.json";
-import wisata from "@/assets/review-wisata.webp.asset.json";
+import kuliner from "@/assets/illustration-kuliner.webp.asset.json";
+import penginapan from "@/assets/illustration-penginapan.webp.asset.json";
+import umkm from "@/assets/illustration-umkm.webp.asset.json";
+import wisata from "@/assets/illustration-wisata.webp.asset.json";
 
 export const profile = {
   name: "Nasution Boy",

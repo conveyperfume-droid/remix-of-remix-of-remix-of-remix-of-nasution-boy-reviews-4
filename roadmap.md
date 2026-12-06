@@ -22,3 +22,8 @@
 
 - [x] Refresh the Nasution Boy homepage with a photo-led opening, editorial review grid, existing Callum collaboration, and clearer contact links; retain invoice and storyline pages.
 - [x] Verify mobile and desktop layout, navigation, images, and existing tests.
+
+# Creative illustrations
+
+- [x] Generate and install a cohesive creator illustration and four review-category illustrations; keep real Reel evidence and invoice images unchanged.
+- [x] Verify illustrations and text framing at 320px, 491px, and 1440px; all images load, navigation works, and existing tests pass.
