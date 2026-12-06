@@ -27,3 +27,8 @@
 
 - [x] Generate and install a cohesive creator illustration and four review-category illustrations; keep real Reel evidence and invoice images unchanged.
 - [x] Verify illustrations and text framing at 320px, 491px, and 1440px; all images load, navigation works, and existing tests pass.
+
+# Illustration frame shapes
+
+- [x] Replace plain square category frames with arch, asymmetric rounded, petal, and cut-corner shapes; curve the mobile opening illustration without changing invoice media.
+- [ ] Check framing and layout on mobile and desktop.

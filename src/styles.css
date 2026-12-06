@@ -195,16 +195,30 @@
 .creator-hero-overlay { background: none; }
 .creator-reel-overlay { background: var(--creator-photo-overlay); }
 
+.creator-artwork-frame {
+  border: 3px solid var(--background);
+  outline: 1px solid var(--border);
+}
+.creator-shape-1 { border-radius: 50% 50% 12% 12%; }
+.creator-shape-2 { border-radius: 14% 45% 14% 45%; }
+.creator-shape-3 { border-radius: 45% 45% 45% 12%; }
+.creator-shape-4 {
+  border-radius: 12%;
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+}
+.creator-artwork-number { transform: rotate(-8deg); }
+
 @media (max-width: 767px) {
   .creator-hero-image {
     top: 88px;
     height: 250px;
     object-position: right center;
+    border-radius: 0 0 28% 12% / 0 0 16% 8%;
   }
   .creator-hero-overlay {
     top: 265px;
     height: 75px;
-    background: linear-gradient(0deg, var(--ink), transparent);
+    background: none;
   }
   .creator-hero-content {
     padding-top: 248px;

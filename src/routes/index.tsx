@@ -79,9 +79,11 @@ function Index() {
           <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
             {categories.map((category, index) => (
               <article key={category.title} className="group min-w-0">
-                <div className="relative aspect-square overflow-hidden rounded-sm bg-muted">
-                  <img src={category.image} alt={`Ilustrasi ${category.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-background text-xs font-semibold text-foreground">0{index + 1}</span>
+                <div className="creator-artwork relative aspect-square">
+                  <div className={`creator-artwork-frame creator-shape-${index + 1} h-full w-full overflow-hidden bg-muted`}>
+                    <img src={category.image} alt={`Ilustrasi ${category.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                  </div>
+                  <span className="creator-artwork-number absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-background bg-ink text-xs font-semibold text-ink-foreground">0{index + 1}</span>
                 </div>
                 <h3 className="mt-4 text-2xl leading-tight">{category.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{category.description}</p>
