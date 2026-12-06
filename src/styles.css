@@ -164,3 +164,44 @@
     letter-spacing: -0.01em;
   }
 }
+
+/* Homepage-only palette: document previews and exports retain their own tokens. */
+.creator-site {
+  --background: oklch(0.982 0.002 150);
+  --foreground: oklch(0.25 0.015 155);
+  --primary: oklch(0.41 0.055 155);
+  --primary-foreground: oklch(0.982 0.002 150);
+  --secondary: oklch(0.94 0.012 150);
+  --muted: oklch(0.94 0.012 150);
+  --muted-foreground: oklch(0.49 0.015 155);
+  --border: oklch(0.87 0.012 150);
+  --input: var(--border);
+  --ring: var(--primary);
+  --ink: oklch(0.24 0.025 155);
+  --ink-foreground: oklch(0.98 0.004 100);
+  --bronze: oklch(0.84 0.105 85);
+  --bronze-foreground: oklch(0.25 0.015 155);
+  --creator-overlay: linear-gradient(90deg, oklch(0.17 0.02 155 / 0.83), oklch(0.17 0.02 155 / 0.35)), linear-gradient(0deg, oklch(0.17 0.02 155 / 0.7), transparent 45%);
+  --creator-photo-overlay: linear-gradient(0deg, oklch(0.15 0.01 155 / 0.9), transparent 45%);
+  letter-spacing: 0;
+}
+
+.creator-site h1,
+.creator-site h2,
+.creator-site h3 {
+  letter-spacing: 0;
+}
+
+.creator-hero-overlay { background: var(--creator-overlay); }
+.creator-reel-overlay { background: var(--creator-photo-overlay); }
+
+.dark .creator-site {
+  --background: oklch(0.21 0.015 155);
+  --foreground: oklch(0.96 0.006 150);
+  --primary: oklch(0.76 0.06 155);
+  --primary-foreground: oklch(0.21 0.015 155);
+  --secondary: oklch(0.28 0.018 155);
+  --muted: oklch(0.28 0.018 155);
+  --muted-foreground: oklch(0.74 0.012 155);
+  --border: oklch(0.38 0.015 155);
+}

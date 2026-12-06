@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Check, MapPin, Send } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Check, MapPin, Play, Send } from "lucide-react";
 
 import hero from "@/assets/hero-tea-hills.webp.asset.json";
 import logoNb from "@/assets/logo-nb.png.asset.json";
+import reel from "@/assets/reel-callum-cover.jpg.asset.json";
+import { Button } from "@/components/ui/button";
 import { InstagramIcon, TiktokIcon } from "@/components/social-icons";
 import { areas, categories, collabServices, collabAdvantages, profile, socials } from "@/data/site";
 
@@ -10,16 +12,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Nasution Boy — Review Kuliner & Wisata Jawa Barat" },
-      {
-        name: "description",
-        content:
-          "Review jujur kuliner, wisata, penginapan, dan UMKM di seluruh Jawa Barat oleh Nasution Boy. Terbuka untuk kerja sama brand.",
-      },
+      { name: "description", content: "Review jujur kuliner, wisata, penginapan, dan UMKM di seluruh Jawa Barat oleh Nasution Boy. Terbuka untuk kerja sama brand." },
       { property: "og:title", content: "Nasution Boy — Review Kuliner & Wisata Jawa Barat" },
-      {
-        property: "og:description",
-        content: "Review jujur kuliner, wisata, penginapan, dan UMKM se-Jawa Barat. Ajak kerja sama lewat DM.",
-      },
+      { property: "og:description", content: "Review jujur kuliner, wisata, penginapan, dan UMKM se-Jawa Barat. Ajak kerja sama lewat DM." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,179 +23,120 @@ export const Route = createFileRoute("/")({
 });
 
 function Eyebrow({ children }: { children: string }) {
-  return (
-    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bronze">{children}</p>
-  );
+  return <p className="text-xs font-semibold uppercase text-primary">{children}</p>;
 }
 
 function Index() {
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <section className="relative">
-        <div className="relative h-[58vh] min-h-[380px] max-h-[620px] w-full">
-          <img
-            src={hero.url}
-            alt="Perkebunan teh berkabut di pegunungan Jawa Barat"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0" style={{ backgroundImage: "var(--overlay-hero)" }} />
-        </div>
-
-        <div className="relative mx-auto -mt-40 max-w-2xl px-6 text-center">
-          <img
-            src={logoNb.url}
-            alt="Logo Nasution Boy"
-            width={160}
-            height={160}
-            className="mx-auto h-40 w-40 object-contain "
-          />
-          <div className="mt-6">
-            <Eyebrow>Content Creator · Jawa Barat</Eyebrow>
+    <div className="creator-site bg-background text-foreground">
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img src={hero.url} alt="Perkebunan teh di pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
+        <div className="creator-hero-overlay absolute inset-0 -z-10" />
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-8">
+          <a href="#" aria-label="Nasution Boy — halaman utama" className="flex items-center gap-3">
+            <img src={logoNb.url} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain min-[400px]:h-12 min-[400px]:w-12" />
+            <span className="font-logo text-base font-bold min-[400px]:text-xl">Nasution Boy<span className="block font-sans text-[9px] font-medium uppercase opacity-75 min-[400px]:text-[10px]">Content creator · Jawa Barat</span></span>
+          </a>
+          <nav aria-label="Navigasi utama" className="flex items-center gap-5">
+            <a href="#review" className="hidden text-sm hover:underline sm:block">Review</a>
+            <a href="#kolaborasi" className="hidden text-sm hover:underline sm:block">Kolaborasi</a>
+            <Button asChild variant="outline" size="sm" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground">
+              <a href={socials.instagramDm} target="_blank" rel="noreferrer">Hubungi <ArrowUpRight /></a>
+            </Button>
+          </nav>
+        </header>
+        <div className="mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8">
+          <p className="mb-6 flex items-center gap-2 text-xs font-medium uppercase"><MapPin className="h-4 w-4" /> Cerita dari Jawa Barat</p>
+          <h1 className="font-logo text-5xl font-bold leading-none min-[400px]:text-6xl sm:text-8xl">Nasution Boy<span className="text-bronze">.</span></h1>
+          <p className="mt-6 max-w-lg font-display text-3xl leading-tight sm:text-4xl">Jalan, cobain, terus ceritain<br className="hidden sm:block" /> apa adanya.</p>
+          <p className="mt-5 max-w-md text-sm leading-relaxed opacity-85">{profile.tagline}.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 bg-bronze px-5 text-bronze-foreground shadow-none hover:bg-bronze/90">
+              <a href={socials.instagramDm} target="_blank" rel="noreferrer">Ajak kerja sama <ArrowUpRight /></a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-12 border-ink-foreground/40 bg-transparent px-5 text-ink-foreground shadow-none hover:bg-ink-foreground/10 hover:text-ink-foreground">
+              <a href="#review">Jelajahi review <ArrowDown /></a>
+            </Button>
           </div>
-          <h1 className="mt-3 font-logo text-6xl font-bold leading-none tracking-tight sm:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mx-auto mt-4 max-w-md font-display text-xl italic text-muted-foreground">
-            {profile.tagline}
-          </p>
+        </div>
+        <div className="border-t border-ink-foreground/20">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-8">
+            <p className="text-xs opacity-75">Kuliner. Wisata. Penginapan. Produk lokal.</p>
+            <div className="flex gap-5">
+              <a href={socials.tiktok.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm hover:underline"><TiktokIcon className="h-4 w-4" /> TikTok <ArrowUpRight className="h-3 w-3" /></a>
+              <a href={socials.instagram.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm hover:underline"><InstagramIcon className="h-4 w-4" /> Instagram <ArrowUpRight className="h-3 w-3" /></a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <main className="mx-auto max-w-2xl px-6">
-        <nav className="mt-10 grid gap-3" aria-label="Tautan utama">
-          <a
-            href={socials.instagramDm}
-            target="_blank"
-            rel="noreferrer"
-            className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-sm bg-ink px-6 py-5 text-ink-foreground transition-colors hover:bg-foreground"
-          >
-            <span className="min-w-0 text-left">
-              <span className="block text-sm font-semibold uppercase tracking-[0.18em]">Ajak kerja sama</span>
-              <span className="mt-1 block text-sm opacity-70">Untuk brand, kafe, hotel &amp; UMKM</span>
-            </span>
-            <ArrowUpRight className="h-5 w-5 shrink-0 text-bronze transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-          {[
-            { label: "TikTok", handle: socials.tiktok.handle, url: socials.tiktok.url, Icon: TiktokIcon },
-            { label: "Instagram", handle: socials.instagram.handle, url: socials.instagram.url, Icon: InstagramIcon },
-          ].map(({ label, handle, url, Icon }) => (
-            <a
-              key={label}
-              href={url}
-              target="_blank"
-              rel="noreferrer"
-              className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-sm border border-border bg-card px-6 py-4 transition-colors hover:border-bronze"
-            >
-              <Icon className="h-5 w-5 shrink-0" />
-              <span className="min-w-0 text-left">
-                <span className="block text-sm font-semibold">{label}</span>
-                <span className="block truncate text-sm text-muted-foreground">{handle}</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-bronze" />
-            </a>
-          ))}
-        </nav>
-
-        <p className="mx-auto mt-12 max-w-lg text-center leading-relaxed text-muted-foreground">
-          {profile.bio}
-        </p>
-
-        <section className="mt-20" aria-labelledby="review-title">
-          <div className="text-center">
-            <Eyebrow>Yang saya review</Eyebrow>
-            <h2 id="review-title" className="mt-3 text-4xl sm:text-5xl">Dicoba langsung, diceritakan apa adanya</h2>
+      <main>
+        <section id="review" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-16 lg:px-8 lg:py-24" aria-labelledby="review-title">
+          <div className="grid gap-5 md:grid-cols-2 md:items-end">
+            <div><Eyebrow>01 / Yang saya review</Eyebrow><h2 id="review-title" className="mt-3 text-4xl leading-tight sm:text-5xl">Dicoba langsung.<br /><span className="italic text-primary">Diceritakan jujur.</span></h2></div>
+            <p className="max-w-md text-sm leading-7 text-muted-foreground md:justify-self-end">{profile.bio}</p>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
-            {categories.map((category) => (
-              <article key={category.title} className="group relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
-                <img
-                  src={category.image}
-                  alt={category.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0" style={{ backgroundImage: "var(--overlay-card)" }} />
-                <div className="absolute inset-x-0 bottom-0 p-4 text-ink-foreground sm:p-5">
-                  <h3 className="text-2xl leading-tight sm:text-3xl">{category.title}</h3>
-                  <p className="mt-1 hidden text-xs leading-relaxed opacity-85 sm:block">{category.description}</p>
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
+            {categories.map((category, index) => (
+              <article key={category.title} className="group min-w-0">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
+                  <img src={category.image} alt={category.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-background text-xs font-semibold text-foreground">0{index + 1}</span>
                 </div>
+                <h3 className="mt-4 text-2xl leading-tight">{category.title}</h3>
+                <p className="mt-2 text-xs leading-6 text-muted-foreground">{category.description}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mt-20" aria-labelledby="area-title">
-          <div className="text-center">
-            <Eyebrow>Wilayah liputan</Eyebrow>
-            <h2 id="area-title" className="mt-3 text-4xl sm:text-5xl">Seluruh Jawa Barat</h2>
+        <section className="border-y border-border bg-secondary/40" aria-labelledby="work-title">
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:px-8">
+            <div>
+              <Eyebrow>02 / Cerita kolaborasi</Eyebrow>
+              <h2 id="work-title" className="mt-3 text-4xl leading-tight sm:text-5xl">Cerita produk,<br /><span className="italic">bukan sekadar promosi.</span></h2>
+              <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Callum × 3Second. Dari konsep cerita dan arahan shooting, sampai konten yang tayang di Instagram.</p>
+              <Button asChild variant="link" className="mt-5 h-auto px-0 py-2"><Link to="/storyline-callum">Lihat storyline Callum <ArrowUpRight /></Link></Button>
+            </div>
+            <a href="https://www.instagram.com/reel/DgU1MpTvmaH/" target="_blank" rel="noreferrer" aria-label="Tonton Reel Callum × 3Second di Instagram" className="group relative mx-auto block w-full max-w-[310px] overflow-hidden rounded-sm bg-ink">
+              <img src={reel.url} alt="Cover Reel sandal Callum dari 3Second" loading="lazy" className="aspect-[9/12] w-full object-cover object-top" />
+              <div className="creator-reel-overlay absolute inset-0" />
+              <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full border border-ink-foreground/70 bg-ink/20 text-ink-foreground transition-transform motion-safe:group-hover:scale-110"><Play className="ml-1 h-5 w-5 fill-current" /></span></span>
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-5 text-sm font-semibold text-ink-foreground">Callum × 3Second <ArrowUpRight className="h-5 w-5" /></span>
+            </a>
           </div>
-          <ul className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-3">
-            {areas.map((area, index) => (
-              <li key={area} className="flex items-baseline gap-3 border-b border-border py-4">
-                <span className="w-6 shrink-0 text-xs tabular-nums text-bronze">{String(index + 1).padStart(2, "0")}</span>
-                <span className="font-display text-xl">{area}</span>
-              </li>
-            ))}
+        </section>
+
+        <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[1fr_1.3fr] lg:px-8 lg:py-20" aria-labelledby="area-title">
+          <div><Eyebrow>03 / Wilayah liputan</Eyebrow><h2 id="area-title" className="mt-3 text-4xl sm:text-5xl">Ke mana pun<br /><span className="italic text-primary">di Jawa Barat.</span></h2><p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">Dari pusat kota sampai sudut yang belum banyak diceritakan.</p></div>
+          <ul className="grid grid-cols-2 self-start border-t border-border sm:grid-cols-3">
+            {areas.map((area, index) => <li key={area} className="flex items-center gap-3 border-b border-border py-4"><span className="text-[10px] tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span><span className="text-sm font-medium">{area}</span></li>)}
           </ul>
         </section>
+
+        <section id="kolaborasi" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-title">
+          <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+            <p className="text-xs font-semibold uppercase text-bronze">04 / Kerja sama brand</p>
+            <div className="mt-4 grid gap-5 md:grid-cols-2 md:items-end">
+              <h2 id="collab-title" className="text-4xl leading-tight sm:text-5xl">Usaha kamu,<br /><span className="italic">cerita kita berikutnya.</span></h2>
+              <p className="max-w-md text-sm leading-7 opacity-75 md:justify-self-end">Yuk, bikin konten bareng. Saya datang, coba, lalu ceritakan bisnis kamu ke followers dengan cara yang jujur dan menarik.</p>
+            </div>
+            <ul className="mt-10 grid gap-6 border-y border-ink-foreground/20 py-8 sm:grid-cols-2 lg:grid-cols-4">
+              {collabServices.map((service, index) => <li key={service.title}><span className="text-xs tabular-nums text-bronze">0{index + 1}</span><h3 className="mt-3 text-2xl">{service.title}</h3><p className="mt-2 text-xs leading-6 opacity-70">{service.description}</p></li>)}
+            </ul>
+            <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+              {collabAdvantages.map((advantage) => <li key={advantage.title} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-bronze" /><div><p className="text-sm font-semibold">{advantage.title}</p><p className="mt-2 text-xs leading-6 opacity-70">{advantage.description}</p></div></li>)}
+            </ul>
+            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-ink-foreground/20 pt-8 sm:flex-row sm:items-center">
+              <p className="font-display text-3xl italic">Mulai dari ngobrol dulu.</p>
+              <Button asChild size="lg" className="h-12 bg-bronze px-6 text-bronze-foreground shadow-none hover:bg-bronze/90"><a href={socials.instagramDm} target="_blank" rel="noreferrer"><Send /> Kirim DM di Instagram <ArrowUpRight /></a></Button>
+            </div>
+          </div>
+        </section>
       </main>
-
-      <section className="mt-24 bg-ink text-ink-foreground" aria-labelledby="collab-title">
-        <div className="mx-auto max-w-2xl px-6 py-20">
-          <div className="text-center">
-            <Eyebrow>Kerja sama brand</Eyebrow>
-            <h2 id="collab-title" className="mt-3 text-4xl sm:text-5xl">Punya usaha di Jawa Barat?</h2>
-            <p className="mx-auto mt-4 max-w-md leading-relaxed opacity-75">
-              Yuk, bikin konten bareng. Saya datang, coba, lalu ceritakan bisnis kamu ke followers dengan cara yang jujur dan menarik.
-            </p>
-          </div>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-sm bg-ink-foreground/15 sm:grid-cols-2">
-            {collabServices.map((service, index) => (
-              <li key={service.title} className="bg-ink p-6">
-                <span className="text-xs tabular-nums text-bronze">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-2xl">{service.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed opacity-70">{service.description}</p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-14 text-center text-xs font-semibold uppercase tracking-[0.3em] text-bronze">Kenapa kerja sama dengan Nasution Boy</h3>
-          <ul className="mt-6 space-y-4">
-            {collabAdvantages.map((advantage) => (
-              <li key={advantage.title} className="flex gap-4 rounded-sm border border-ink-foreground/15 p-5">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-bronze" />
-                <div>
-                  <p className="text-xl">{advantage.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed opacity-70">{advantage.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={socials.instagramDm}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-10 flex items-center justify-center gap-3 rounded-sm bg-bronze px-6 py-5 text-sm font-semibold uppercase tracking-[0.18em] text-bronze-foreground transition-opacity hover:opacity-90"
-          >
-            <Send className="h-4 w-4" />
-            Kirim DM di Instagram
-          </a>
-        </div>
-      </section>
-
-      <footer className="bg-ink pb-10 text-ink-foreground">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 border-t border-ink-foreground/15 px-6 pt-8 text-sm opacity-70">
-          <div className="flex items-center gap-5">
-            <a href={socials.tiktok.url} target="_blank" rel="noreferrer" aria-label="TikTok">
-              <TiktokIcon className="h-5 w-5" />
-            </a>
-            <a href={socials.instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram">
-              <InstagramIcon className="h-5 w-5" />
-            </a>
-          </div>
-          <p className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5" /> © {profile.name} · Jawa Barat
-          </p>
-        </div>
+      <footer className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-6 py-8 sm:flex-row sm:items-center lg:px-8">
+        <div><p className="font-logo text-2xl font-bold">Nasution Boy.</p><p className="mt-1 text-xs text-muted-foreground">Jalan, cobain, ceritain. · Jawa Barat</p></div>
+        <div className="flex gap-6 text-xs text-muted-foreground"><a href={socials.instagram.url} target="_blank" rel="noreferrer" className="hover:text-primary">{socials.instagram.handle}</a><a href={socials.tiktok.url} target="_blank" rel="noreferrer" className="hover:text-primary">{socials.tiktok.handle}</a></div>
       </footer>
     </div>
   );

@@ -18,8 +18,7 @@
 - [x] Invoice PNG embeds the Nasution Boy logo and Reel cover as data URLs before capture; verified in the downloaded file, and the download now fails with a visible message instead of exporting without them.
 
 
-# Remix: Agri Sora
+# Homepage refresh
 
-- [ ] Homepage becomes Agri Sora once the user says what the business is and what the site should do.
-- [ ] Old Nasution Boy pages: keep for now until the user picks keep / delete / invoice-only.
-- [x] Post-remix check: invoice page renders, PDF and PNG downloads work, no console errors.
+- [x] Refresh the Nasution Boy homepage with a photo-led opening, editorial review grid, existing Callum collaboration, and clearer contact links; retain invoice and storyline pages.
+- [x] Verify mobile and desktop layout, navigation, images, and existing tests.
